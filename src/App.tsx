@@ -999,11 +999,11 @@ export default function App() {
   const activeToolMeta = TOOLS.find((t) => t.id === selectedTool)!;
 
   return (
-    <div className="h-[100dvh] w-screen overflow-hidden bg-[#0B1220] text-slate-100 flex flex-col">
-      {/* Compact Top HUD Strip */}
-      <header className="shrink-0 h-13 px-3 sm:px-4 bg-[#0F172A] border-b border-slate-800/90 flex items-center justify-between gap-2 z-20">
+    <div className="h-[100dvh] w-full overflow-hidden bg-[#0B1220] text-slate-100 flex flex-col">
+      {/* Compact Top HUD Strip (2 compact rows on mobile phones, 1 row on sm+) */}
+      <header className="shrink-0 w-full px-2.5 sm:px-4 py-1.5 sm:py-0 sm:h-13 pt-[max(0.375rem,env(safe-area-inset-top))] sm:pt-0 bg-[#0F172A] border-b border-slate-800/90 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-2 gap-y-1.5 z-20">
         {/* Left: Brand + Seed + Attempts */}
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="order-1 flex items-center gap-3 min-w-0">
           <button
             onClick={() => {
               if (screen === 'REPLAY') {
@@ -1035,23 +1035,23 @@ export default function App() {
           </div>
         </div>
 
-        {/* Center: Shift Clock + Target Quota + Recipe */}
-        <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
+        {/* Center (Row 2 on narrow phones): Shift Clock + Target Quota + Recipe */}
+        <div className="order-3 sm:order-2 w-full sm:w-auto flex items-center justify-between sm:justify-center gap-2 sm:gap-4 pt-1 sm:pt-0 border-t border-slate-800/70 sm:border-t-0 shrink-0">
           {/* Clock & Phase Control */}
           {hud.phase === 'blueprint' ? (
             <div className="flex items-center gap-2">
-              <div className="text-right">
+              <div className="text-left sm:text-right">
                 <div className="text-[10px] font-mono-tabular text-sky-400 leading-none">
                   BLUEPRINT
                 </div>
-                <div className="font-mono-tabular text-base sm:text-lg font-bold text-white leading-tight">
+                <div className="font-mono-tabular text-sm sm:text-lg font-bold text-white leading-tight">
                   00:{String(remainingBpSecs).padStart(2, '0')}
                 </div>
               </div>
               {screen === 'PLAYING' && (
                 <button
                   onClick={handleStartShiftEarly}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
                   <span>Start Shift</span>
@@ -1060,7 +1060,7 @@ export default function App() {
             </div>
           ) : (
             <div className="flex items-center gap-2">
-              <div className="text-right">
+              <div className="text-left sm:text-right">
                 <div
                   className={`text-[10px] font-mono-tabular leading-none ${
                     hud.phase === 'overtime' ? 'text-emerald-400' : 'text-amber-400'
@@ -1068,14 +1068,14 @@ export default function App() {
                 >
                   {hud.phase === 'overtime' ? 'OVERTIME' : 'SHIFT CLOCK'}
                 </div>
-                <div className="font-mono-tabular text-base sm:text-lg font-bold text-white leading-tight">
+                <div className="font-mono-tabular text-sm sm:text-lg font-bold text-white leading-tight">
                   {formatShiftTime(remainingLiveTicks)}
                 </div>
               </div>
               {hud.phase === 'overtime' && screen === 'PLAYING' && (
                 <button
                   onClick={handleFinishOvertimeNow}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 sm:py-1.5 rounded-md bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs cursor-pointer whitespace-nowrap"
                 >
                   <Flag className="w-3.5 h-3.5" />
                   <span>Finish</span>
@@ -1089,12 +1089,12 @@ export default function App() {
           {/* Target Recipe & Live Quota */}
           <button
             onClick={() => setShowRecipe(true)}
-            className="flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#162238] hover:bg-[#1E2E4A] border border-slate-700/80 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-2.5 py-1 rounded-md bg-[#162238] hover:bg-[#1E2E4A] border border-slate-700/80 transition-colors cursor-pointer"
             title="Inspect Recipe Blueprint"
           >
             <div className="flex items-center -space-x-1">
               {activeLevel.hoppers.map((h) => (
-                <ShapePreviewSvg key={h.id} shape={h.target} size={24} />
+                <ShapePreviewSvg key={h.id} shape={h.target} size={22} />
               ))}
             </div>
             <div className="text-left">
@@ -1110,12 +1110,12 @@ export default function App() {
         </div>
 
         {/* Right: Speed, Hint, Leaderboard, Audio, Pause */}
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="order-2 sm:order-3 flex items-center gap-1 sm:gap-1.5 shrink-0">
           {screen === 'PLAYING' && (
             <>
               <button
                 onClick={() => setSpeedMult((s) => (s === 1 ? 2 : 1))}
-                className={`px-2.5 py-1.5 rounded-md font-mono-tabular text-xs font-bold border transition-colors cursor-pointer ${
+                className={`px-2 sm:px-2.5 py-1.5 rounded-md font-mono-tabular text-xs font-bold border transition-colors cursor-pointer ${
                   speedMult === 2
                     ? 'bg-amber-500/20 border-amber-400 text-amber-300'
                     : 'bg-[#162238] border-slate-700 text-slate-300 hover:text-white'
@@ -1127,22 +1127,23 @@ export default function App() {
 
               <button
                 onClick={() => setShowHint((h) => !h)}
-                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
                   showHint
                     ? 'bg-sky-500/20 border-sky-400 text-sky-300'
                     : 'bg-[#162238] border-slate-700 text-slate-300 hover:text-white'
                 }`}
                 title="Preview first 3 belt tiles from optimal solution"
+                aria-label="Ghost Hint"
               >
                 <Lightbulb className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Ghost Hint</span>
+                <span className="hidden md:inline">Ghost Hint</span>
               </button>
             </>
           )}
 
           <button
             onClick={() => setShowLeaderboard(true)}
-            className="p-2 rounded-md bg-[#162238] hover:bg-[#1E2E4A] border border-slate-700 text-amber-400 transition-colors cursor-pointer"
+            className="p-1.5 sm:p-2 rounded-md bg-[#162238] hover:bg-[#1E2E4A] border border-slate-700 text-amber-400 transition-colors cursor-pointer"
             title="Daily Leaderboard & #1 Replay"
             aria-label="Leaderboard"
           >
@@ -1151,7 +1152,7 @@ export default function App() {
 
           <button
             onClick={() => setMuted(sound.toggleMute())}
-            className="p-2 rounded-md bg-[#162238] hover:bg-[#1E2E4A] border border-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"
+            className="p-1.5 sm:p-2 rounded-md bg-[#162238] hover:bg-[#1E2E4A] border border-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"
             title={muted ? 'Unmute Sound' : 'Mute Sound'}
             aria-label={muted ? 'Unmute' : 'Mute'}
           >
@@ -1160,7 +1161,7 @@ export default function App() {
 
           <button
             onClick={() => setIsPaused((p) => !p)}
-            className="p-2 rounded-md bg-[#162238] hover:bg-[#1E2E4A] border border-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"
+            className="p-1.5 sm:p-2 rounded-md bg-[#162238] hover:bg-[#1E2E4A] border border-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"
             title="Pause / Menu (Esc)"
             aria-label="Pause"
           >
@@ -1186,7 +1187,7 @@ export default function App() {
 
         {/* Replay Mode Non-Occluding Floating Banner */}
         {screen === 'REPLAY' && replayEntry && (
-          <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-2 rounded-lg bg-[#0F172A]/95 border border-emerald-500/50 shadow-xl">
+          <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20 max-w-[calc(100vw-1rem)] flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 rounded-lg bg-[#0F172A]/95 border border-emerald-500/50 shadow-xl">
             <div className="text-xs">
               <span className="text-emerald-400 font-semibold">GHOST REPLAY</span>
               <span className="text-slate-400 mx-1.5">·</span>
@@ -1228,9 +1229,9 @@ export default function App() {
         )}
       </main>
 
-      {/* Bottom Touch-First Tool Hotbar */}
+      {/* Bottom Touch-First Tool Hotbar (5x2 full-fit grid on phones, single centered bar on sm+) */}
       {screen === 'PLAYING' && (
-        <footer className="shrink-0 bg-[#0F172A] border-t border-slate-800/90 px-2 sm:px-4 pt-1.5 pb-2 z-20">
+        <footer className="shrink-0 w-full bg-[#0F172A] border-t border-slate-800/90 px-2 sm:px-4 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] z-20">
           {/* Compact selected tool tip line */}
           <div className="max-w-5xl mx-auto flex items-center justify-between gap-2 pb-1.5 text-[11px] text-slate-400">
             <span className="truncate">{activeToolMeta.tip}</span>
@@ -1245,15 +1246,15 @@ export default function App() {
             </div>
           </div>
 
-          {/* Tool Buttons Row */}
-          <div className="max-w-5xl mx-auto flex items-center justify-center gap-1 sm:gap-1.5 overflow-x-auto">
+          {/* Tool Buttons: 5-col × 2-row zero-scroll grid on mobile; single flex row on sm+ */}
+          <div className="max-w-5xl mx-auto grid grid-cols-5 sm:flex sm:items-center sm:justify-center gap-1 sm:gap-1.5">
             {TOOLS.map((tool) => {
               const active = selectedTool === tool.id;
               return (
                 <button
                   key={tool.id}
                   onClick={() => setSelectedTool(tool.id)}
-                  className={`relative flex flex-col items-center justify-center min-w-[52px] sm:min-w-[68px] h-12 sm:h-13 px-2 rounded-lg border transition-colors cursor-pointer shrink-0 ${
+                  className={`relative flex flex-col items-center justify-center min-w-0 sm:flex-1 sm:max-w-[74px] h-11 sm:h-13 px-1 sm:px-2 rounded-lg border transition-colors cursor-pointer ${
                     active
                       ? tool.id === 'bulldoze'
                         ? 'bg-red-500/20 border-red-400 text-red-200'
@@ -1261,31 +1262,33 @@ export default function App() {
                       : 'bg-[#162238] border-slate-800 text-slate-300 hover:bg-[#1D2C47] hover:text-white'
                   }`}
                 >
-                  <span className="absolute top-1 left-1.5 text-[9px] font-mono-tabular text-slate-500">
+                  <span className="hidden sm:block absolute top-1 left-1.5 text-[9px] font-mono-tabular text-slate-500">
                     {tool.key}
                   </span>
-                  <MachineIconSvg tool={tool.id} size={22} />
-                  <span className="text-[10px] sm:text-[11px] font-medium leading-none mt-1 whitespace-nowrap">
+                  <MachineIconSvg tool={tool.id} size={20} />
+                  <span className="text-[10px] sm:text-[11px] font-medium leading-none mt-1 truncate max-w-full">
                     {tool.label}
                   </span>
                 </button>
               );
             })}
 
-            <div className="h-9 w-px bg-slate-800 mx-0.5 shrink-0" />
+            <div className="hidden sm:block h-9 w-px bg-slate-800 mx-0.5 shrink-0" />
 
-            {/* Dedicated Rotate Button for Mobile & Desktop */}
+            {/* Dedicated Rotate Button (spans 2 columns on mobile to complete the 5x2 grid cleanly) */}
             <button
               onClick={() => {
                 setPlacementDir((d) => rotateCW(d));
                 sound.playRotate();
               }}
-              className="flex flex-col items-center justify-center min-w-[56px] sm:min-w-[68px] h-12 sm:h-13 px-2 rounded-lg bg-[#162238] hover:bg-[#1D2C47] border border-sky-500/40 text-sky-300 transition-colors cursor-pointer shrink-0"
+              className="col-span-2 sm:col-span-1 flex sm:flex-col items-center justify-center gap-1.5 sm:gap-0 min-w-0 sm:flex-1 sm:max-w-[78px] h-11 sm:h-13 px-2 rounded-lg bg-[#162238] hover:bg-[#1D2C47] border border-sky-500/40 text-sky-300 transition-colors cursor-pointer"
               title="Rotate Placement Direction (R)"
             >
-              <RotateCw className="w-4 h-4" />
-              <span className="text-[10px] sm:text-[11px] font-mono-tabular font-bold leading-none mt-1">
-                R · {DIR_LABELS[placementDir]}
+              <RotateCw className="w-4 h-4 shrink-0" />
+              <span className="text-[11px] font-mono-tabular font-bold leading-none sm:mt-1 whitespace-nowrap">
+                <span className="sm:hidden">Rotate · </span>
+                <span className="hidden sm:inline">R · </span>
+                {DIR_LABELS[placementDir]}
               </span>
             </button>
           </div>

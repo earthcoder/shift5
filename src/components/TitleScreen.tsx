@@ -136,7 +136,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       />
 
       {/* Foreground Title Layout */}
-      <div className="relative z-10 h-full w-full max-w-6xl mx-auto px-6 sm:px-10 py-8 flex flex-col justify-between">
+      <div className="relative z-10 h-full w-full max-w-6xl mx-auto px-4 sm:px-10 py-5 sm:py-8 pb-[max(1.25rem,env(safe-area-inset-bottom))] flex flex-col justify-between gap-6 overflow-y-auto">
         {/* Top unboxed metadata strip */}
         <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
           <div className="flex items-center gap-2.5 font-mono-tabular">
