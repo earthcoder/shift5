@@ -1,0 +1,168 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public player profile for SHIFT // 5 (contains no PII such as email).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the player."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Public display name shown on daily leaderboards."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last profile update."
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "DailyAttemptRecord": {
+      "title": "DailyAttemptRecord",
+      "description": "Per-user daily shift attempt counter enforcing 3 free shifts plus rewarded-ad bonus shifts.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "dateKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "UTC/local daily seed date key (YYYY-MM-DD)."
+        },
+        "usedShifts": {
+          "type": "integer",
+          "description": "Number of ranked daily shifts started today (0 to maxBaseShifts + bonusShifts)."
+        },
+        "bonusShifts": {
+          "type": "integer",
+          "description": "Bonus shifts earned today via rewarded ads (0 to 10)."
+        },
+        "maxBaseShifts": {
+          "type": "integer",
+          "description": "Base daily free shift allowance (always 3)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when this daily record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last shift consumption or bonus grant."
+        }
+      },
+      "required": ["uid", "dateKey", "usedShifts", "bonusShifts", "maxBaseShifts", "createdAt", "updatedAt"]
+    },
+    "DailyScore": {
+      "title": "DailyScore",
+      "description": "Public daily leaderboard entry with deterministic replay action log (no PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Player Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Public display name shown on the leaderboard."
+        },
+        "seed": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Daily puzzle seed date (YYYY-MM-DD)."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Must be true for public daily leaderboard visibility."
+        },
+        "quotaTicks": {
+          "type": "integer",
+          "description": "Ticks to complete quota (1..3000), or 9999 if quota not reached."
+        },
+        "totalDelivered": {
+          "type": "integer",
+          "description": "Total valid product units delivered during the shift (0..2000)."
+        },
+        "machineCount": {
+          "type": "integer",
+          "description": "Total belts and machines on the 16x14 grid (0..224)."
+        },
+        "replayActions": {
+          "type": "array",
+          "description": "Bounded deterministic ActionEvent log (max 400 events) for live ghost replay."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the score was first submitted."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the player improved their daily score."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "seed",
+        "isPublic",
+        "quotaTicks",
+        "totalDelivered",
+        "machineCount",
+        "replayActions",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Public display profile for each authenticated SHIFT // 5 player."
+    },
+    "/users/{userId}/dailyAttempts/{dateKey}": {
+      "schema": {
+        "$ref": "#/entities/DailyAttemptRecord"
+      },
+      "description": "Per-user daily shift consumption and rewarded-ad bonus counter."
+    },
+    "/dailyScores/{scoreId}": {
+      "schema": {
+        "$ref": "#/entities/DailyScore"
+      },
+      "description": "Global daily leaderboard entries keyed by {seed}_{uid} with bounded replay logs."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "SHIFT // 5",
+  "description": "A competitive daily 5-minute 2D factory optimization sprint game with deterministic simulation, smart belts, and ghost replays.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
